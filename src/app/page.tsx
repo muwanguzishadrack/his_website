@@ -9,7 +9,6 @@ import {
   Phone,
   Mail,
   UsersRound,
-  Image as ImageIcon,
   Building2,
   MapPinned,
   CalendarDays,
@@ -54,35 +53,30 @@ const visionStats = [
 ];
 
 const team = [
-  { name: "Brenda Akankwatsa Etolu", role: "Principal" },
-  { name: "John Kisakye Mugalu", role: "Team Leader, Learning & Instruction" },
-  { name: "Eva Kisakye", role: "Human Resource" },
+  {
+    name: "Brenda Akankwatsa Etolu",
+    role: "Principal",
+    image: "/images/team/Brenda Akankwatsa Etolu.jpeg",
+  },
+  {
+    name: "John Kisakye Mugalu",
+    role: "Team Leader, Learning & Instruction",
+    image: "/images/team/John Kisakye Mugalu.jpeg",
+  },
+  {
+    name: "Eva Kisakye",
+    role: "Human Resource",
+    image: "/images/team/Eva Kisakye.jpeg",
+  },
 ];
 
 const facilities = [
-  "Life-giving moments",
-  "On campus",
-  "In the classroom",
-  "Community",
-  "Student life",
+  { label: "Life-giving moments", image: "/images/gallery/gallery-1.jpeg" },
+  { label: "On campus", image: "/images/gallery/gallery-5.jpeg" },
+  { label: "In the classroom", image: "/images/gallery/gallery-2.jpeg" },
+  { label: "Community", image: "/images/gallery/gallery-3.jpeg" },
+  { label: "Student life", image: "/images/gallery/gallery-4.jpeg" },
 ];
-
-/* Tasteful image placeholder — drop a real photo into /public/images and swap for <img>. */
-function Placeholder({ className, label }: { className?: string; label?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary/15 to-accent/30",
-        className,
-      )}
-    >
-      <div className="flex flex-col items-center gap-2 text-primary/40">
-        <ImageIcon className="size-8" />
-        {label ? <span className="text-xs font-medium">{label}</span> : null}
-      </div>
-    </div>
-  );
-}
 
 function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -173,8 +167,13 @@ export default function Home() {
        <RevealGroup className="mx-auto w-full max-w-[1536px] space-y-5" immediate={2} staggerMs={250}>
         {/* Hero image card */}
         <section className="relative overflow-hidden rounded-[2rem]">
-          <Placeholder className="absolute inset-0 rounded-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-primary/20" />
+          <img
+            src="/images/gallery/gallery-5.jpeg"
+            alt="Harvest International School campus life"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/70 to-primary/40" />
+          <div className="absolute inset-0 bg-black/25" />
 
           <div className="relative flex min-h-[32rem] flex-col justify-end p-6 text-primary-foreground sm:min-h-[36rem] sm:p-10">
             <div className="max-w-2xl">
@@ -211,7 +210,11 @@ export default function Home() {
 
         {/* Welcome */}
         <section id="about" className="grid gap-5 lg:grid-cols-2">
-          <Placeholder label="Student photo" className="min-h-72 rounded-[2rem]" />
+          <img
+            src="/images/gallery/gallery-2.jpeg"
+            alt="A Harvest International School student"
+            className="min-h-72 w-full rounded-[2rem] object-cover"
+          />
           <div className="rounded-[2rem] bg-white p-8 sm:p-10">
             <Eyebrow>About Us</Eyebrow>
             <h2 className="mt-5 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -257,7 +260,11 @@ export default function Home() {
               <ArrowRight className="size-4" />
             </Link>
           </div>
-          <Placeholder label="On campus" className="min-h-80 rounded-[2rem]" />
+          <img
+            src="/images/gallery/gallery-3.jpeg"
+            alt="On campus at Harvest International School"
+            className="min-h-80 w-full rounded-[2rem] object-cover"
+          />
         </section>
 
         {/* Gallery scroll */}
@@ -277,15 +284,16 @@ export default function Home() {
             </Link>
           </div>
           <RevealGroup className="mt-8 flex snap-x gap-5 overflow-x-auto pb-2">
-            {facilities.map((label) => (
-              <div key={label} className="group w-64 shrink-0 snap-start">
+            {facilities.map((item) => (
+              <div key={item.label} className="group w-64 shrink-0 snap-start">
                 <div className="overflow-hidden rounded-2xl">
-                  <Placeholder
-                    label={label}
-                    className="aspect-[4/5] transition-transform duration-500 group-hover:scale-105"
+                  <img
+                    src={encodeURI(item.image)}
+                    alt={item.label}
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="mt-3 text-sm font-medium">{label}</p>
+                <p className="mt-3 text-sm font-medium">{item.label}</p>
               </div>
             ))}
           </RevealGroup>
@@ -302,7 +310,11 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-2">
-            <Placeholder label="Our community" className="h-full min-h-72 rounded-[2rem]" />
+            <img
+              src="/images/gallery/gallery-4.jpeg"
+              alt="The Harvest International School community"
+              className="h-full min-h-72 w-full rounded-[2rem] object-cover"
+            />
 
             <div className="flex flex-col items-center gap-8">
               {/* Progress ring */}
@@ -358,7 +370,11 @@ export default function Home() {
                 key={member.name}
                 className="group overflow-hidden rounded-[2rem] border transition-shadow duration-300 hover:shadow-xl"
               >
-                <Placeholder className="aspect-square transition-transform duration-500 group-hover:scale-105" />
+                <img
+                  src={encodeURI(member.image)}
+                  alt={member.name}
+                  className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
                 <div className="p-5">
                   <h3 className="text-base font-semibold">{member.name}</h3>
                   <p className="text-sm text-muted-foreground">{member.role}</p>
@@ -385,7 +401,11 @@ export default function Home() {
           id="enrol"
           className="relative overflow-hidden rounded-[2rem] text-center text-primary-foreground"
         >
-          <Placeholder className="absolute inset-0 rounded-none" />
+          <img
+            src="/images/gallery/gallery-1.jpeg"
+            alt="Harvest International School"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-primary/85" />
           <div className="relative p-10 sm:p-20">
             <Eyebrow className="text-accent">Enrol Your Child</Eyebrow>
