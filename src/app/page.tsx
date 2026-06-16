@@ -213,7 +213,7 @@ export default function Home() {
           <img
             src="/images/gallery/gallery-2.jpeg"
             alt="A Harvest International School student"
-            className="min-h-72 w-full rounded-[2rem] object-cover"
+            className="h-full min-h-72 w-full rounded-[2rem] object-cover"
           />
           <div className="rounded-[2rem] bg-white p-8 sm:p-10">
             <Eyebrow>About Us</Eyebrow>
@@ -402,7 +402,7 @@ export default function Home() {
           className="relative overflow-hidden rounded-[2rem] text-center text-primary-foreground"
         >
           <img
-            src="/images/gallery/gallery-1.jpeg"
+            src="/images/gallery/gallery-5.jpeg"
             alt="Harvest International School"
             className="absolute inset-0 h-full w-full object-cover"
           />
