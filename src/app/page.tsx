@@ -176,7 +176,7 @@ export default function Home() {
           <Placeholder className="absolute inset-0 rounded-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-primary/20" />
 
-          <div className="relative flex min-h-[30rem] flex-col justify-end p-6 text-primary-foreground sm:min-h-[34rem] sm:p-10">
+          <div className="relative flex min-h-[32rem] flex-col justify-end p-6 text-primary-foreground sm:min-h-[36rem] sm:p-10">
             <div className="max-w-2xl">
               <Eyebrow className="text-accent">Nursery to Secondary</Eyebrow>
               <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
