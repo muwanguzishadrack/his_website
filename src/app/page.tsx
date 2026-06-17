@@ -16,6 +16,8 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { RevealGroup } from "@/components/reveal-group";
 import { MobileNav } from "@/components/mobile-nav";
+import { SiteHeader } from "@/components/site-header";
+import { HeroSlideshow } from "@/components/hero-slideshow";
 import { cn } from "@/lib/utils";
 
 const LOGO = "/logo/HIS_New+Logo.svg";
@@ -112,8 +114,8 @@ export default function Home() {
   return (
     <div className={cn("min-h-screen", CANVAS)}>
       {/* Floating pill nav */}
-      <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
-        <div className="relative mx-auto flex w-full max-w-[1536px] items-center justify-between gap-4 rounded-full bg-primary p-4 text-primary-foreground shadow-lg">
+      <SiteHeader>
+        <div className="relative mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 rounded-full bg-primary p-4 text-primary-foreground shadow-lg">
           <Link href="/" className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="Harvest International School" className="h-8 w-auto" />
@@ -161,21 +163,24 @@ export default function Home() {
             <MobileNav navLinks={navLinks} aboutLinks={aboutLinks} />
           </div>
         </div>
-      </header>
+      </SiteHeader>
 
       <main className="px-4 py-5 sm:px-6">
-       <RevealGroup className="mx-auto w-full max-w-[1536px] space-y-5" immediate={2} staggerMs={250}>
+       <RevealGroup className="mx-auto w-full max-w-[1400px] space-y-5" immediate={2} staggerMs={250}>
         {/* Hero image card */}
-        <section className="relative overflow-hidden rounded-[2rem]">
-          <img
-            src="/images/gallery/gallery-5.jpeg"
+        <section id="hero" className="relative overflow-hidden rounded-[2rem]">
+          <HeroSlideshow
+            images={[
+              "/images/gallery/gallery-5.jpeg",
+              "/images/gallery/gallery-4.jpeg",
+              "/images/gallery/gallery-3.jpeg",
+            ]}
             alt="Harvest International School campus life"
-            className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/70 to-primary/40" />
           <div className="absolute inset-0 bg-black/25" />
 
-          <div className="relative flex min-h-[32rem] flex-col justify-end p-6 text-primary-foreground sm:min-h-[36rem] sm:p-10">
+          <div className="relative flex min-h-[38rem] flex-col justify-end p-6 text-primary-foreground sm:min-h-[38rem] sm:p-10">
             <div className="max-w-2xl">
               <Eyebrow className="text-accent">Nursery to Secondary</Eyebrow>
               <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
@@ -432,7 +437,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer id="contact" className="px-4 pb-5 sm:px-6">
-        <div className="mx-auto w-full max-w-[1536px] rounded-[2rem] bg-primary text-primary-foreground">
+        <div className="mx-auto w-full max-w-[1400px] rounded-[2rem] bg-primary text-primary-foreground">
           <div className="grid gap-10 p-8 text-center sm:grid-cols-2 sm:p-10 sm:text-left lg:grid-cols-4">
             <div className="sm:col-span-2 lg:col-span-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
